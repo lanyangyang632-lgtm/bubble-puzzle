@@ -1,0 +1,90 @@
+/* Global styles for Bubble Puzzle */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 50%, #0d0d1a 100%);
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+#game-canvas {
+  display: block;
+  /* Phone portrait proportions */
+  max-width: 100%;
+  max-height: 100%;
+  /* Center on desktop */
+  box-shadow: 0 0 60px rgba(78, 205, 196, 0.15);
+  border-radius: 0;
+}
+
+/* Desktop: maintain phone aspect ratio and center */
+@media (min-width: 768px) {
+  #game-canvas {
+    /* Maintain 750:1334 aspect ratio */
+    aspect-ratio: 750 / 1334;
+    height: calc(100vh - 40px);
+    max-height: calc(100vh - 40px);
+    /* Add border radius for phone-like appearance */
+    border-radius: 40px;
+    /* Shadow for depth */
+    box-shadow: 
+      0 0 0 8px rgba(0, 0, 0, 0.3),
+      0 20px 60px rgba(0, 0, 0, 0.5),
+      0 0 100px rgba(78, 205, 196, 0.1);
+  }
+}
+
+/* Mobile: full width */
+@media (max-width: 767px) {
+  #game-canvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+}
+
+/* Loading screen */
+.loading {
+  color: #4ecdc4;
+  font-size: 24px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.loading::after {
+  content: '';
+  animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0%, 20% { content: ''; }
+  40% { content: '.'; }
+  60% { content: '..'; }
+  80%, 100% { content: '...'; }
+}
+
+/* Hide scrollbars */
+::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,35 @@
+{
+  "id": "level_001",
+  "name": "Getting Started",
+  "width": 800,
+  "height": 600,
+  "bubbles": [
+    {
+      "position": { "x": 400, "y": 100 },
+      "color": "red",
+      "size": "medium"
+    },
+    {
+      "position": { "x": 450, "y": 100 },
+      "color": "blue",
+      "size": "medium"
+    },
+    {
+      "position": { "x": 350, "y": 100 },
+      "color": "green",
+      "size": "medium"
+    },
+    {
+      "position": { "x": 425, "y": 140 },
+      "color": "yellow",
+      "size": "medium"
+    },
+    {
+      "position": { "x": 375, "y": 140 },
+      "color": "purple",
+      "size": "medium"
+    }
+  ],
+  "timeLimit": null,
+  "targetScore": 50
+}
